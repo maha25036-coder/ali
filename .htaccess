@@ -1,0 +1,27 @@
+Options -Indexes
+ServerSignature Off
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^projects/?$ projects.php [L,QSA]
+    RewriteRule ^project/([A-Za-z0-9-]+)/?$ project.php?slug=$1 [L,QSA]
+    RewriteRule ^waiting/?$ waiting.php [L,QSA]
+    RewriteRule ^submit-lead/?$ submit_lead.php [L,QSA]
+    RewriteRule ^robots\.txt$ robots.php [L,QSA]
+    RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set Content-Security-Policy "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<FilesMatch "^(config\.php|db\.php|functions\.php|bootstrap\.php)$">
+    Require all denied
+</FilesMatch>
+
+RewriteRule ^includes/ - [F,L]
